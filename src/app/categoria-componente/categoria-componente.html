@@ -1,0 +1,36 @@
+<div class="container mt-5 d-flex justify-content-center">
+
+  <div class="card shadow-lg p-4" style="width: 400px; border-radius: 15px;">
+    
+    <h4 class="text-center mb-4">Registrar Categoría</h4>
+
+    <form (submit)="guardar(); $event.preventDefault()">
+
+      <div class="mb-3">
+        <label for="nombre" class="form-label fw-semibold">
+          Nombre de la categoría
+        </label>
+
+        <input 
+          type="text" 
+          class="form-control form-control-lg"
+          id="nombre"
+          name="nombre"
+          placeholder="Ej: Electrónica"
+          [(ngModel)]="nuevaCategoria().nombre"
+          required
+        >
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary btn-lg">
+          <i class="bi bi-save me-2"></i>
+          {{ nuevaCategoria().id ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

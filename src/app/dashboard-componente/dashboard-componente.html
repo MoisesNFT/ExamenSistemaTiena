@@ -1,0 +1,88 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">Panel de Control</h2>
+
+  <!-- 🔹 Tarjetas resumen -->
+  <div class="row mb-4">
+
+    <div class="col-md-6">
+      <div class="card text-white bg-primary shadow">
+        <div class="card-body">
+          <h5>Total Clientes</h5>
+          <h2>{{ totalClientes() }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card text-white bg-success shadow">
+        <div class="card-body">
+          <h5>Total Productos</h5>
+          <h2>{{ totalProductos() }}</h2>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 🔹 Clientes -->
+  <div class="card mb-4 shadow">
+    <div class="card-header bg-dark text-white">
+      Clientes Registrados
+    </div>
+
+    <div class="card-body">
+
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Correo</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let c of clientes()">
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.apellido }}</td>
+            <td>{{ c.correo }}</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+
+  <!-- 🔹 Productos -->
+  <div class="card shadow">
+    <div class="card-header bg-dark text-white">
+      Productos Registrados
+    </div>
+
+    <div class="card-body">
+
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let p of productos()">
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.precio }}</td>
+            <td>{{ p.stock }}</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+
+</div>
